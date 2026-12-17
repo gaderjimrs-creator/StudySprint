@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>StudySprint — Smart Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#dashboard" aria-label="StudySprint dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          <strong>StudySprint</strong>
+          <small>Plan · Learn · Improve</small>
+        </span>
+      </a>
+      <span class="local-save"><span class="save-dot"></span> Saved on this device</span>
+    </header>
+
+    <nav class="tabs" aria-label="Main navigation" role="tablist">
+      <a class="tab-link active" href="#dashboard" data-view="dashboard" role="tab" aria-selected="true">Dashboard</a>
+      <a class="tab-link" href="#add-session" data-view="add-session" role="tab" aria-selected="false">Add Session</a>
+      <a class="tab-link" href="#history" data-view="history" role="tab" aria-selected="false">History</a>
+      <a class="tab-link" href="#settings" data-view="settings" role="tab" aria-selected="false">Settings</a>
+    </nav>
+
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <section class="view" id="dashboard" role="tabpanel">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR LEARNING OVERVIEW</p>
+            <h1>Welcome to StudySprint</h1>
+            <p class="muted">Small, steady study sessions add up. Here's your progress over the last 7 days.</p>
+          </div>
+          <button class="primary-button" type="button" data-go="add-session">+ Add study session</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Study time · last 7 days</span>
+            <strong class="stat-value" id="totalHours">0h</strong>
+            <span class="stat-note" id="totalMinutesNote">0 minutes recorded</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Sessions · last 7 days</span>
+            <strong class="stat-value" id="weeklySessions">0</strong>
+            <span class="stat-note">Completed study sessions</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Lowest confidence recorded</span>
+            <strong class="stat-value compact" id="weakestSubject">Not yet available</strong>
+            <span class="stat-note" id="weakestNote">Add a session to see this insight</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel goal-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">WEEKLY TARGET</p>
+                <h2>Your study goal</h2>
+              </div>
+              <span class="panel-icon" aria-hidden="true">◎</span>
+            </div>
+            <form id="goalForm" class="goal-form">
+              <label for="weeklyGoal">Study hours per week</label>
+              <div class="goal-input-row">
+                <input id="weeklyGoal" name="weeklyGoal" type="number" min="1" max="168" step="0.5" required>
+                <button class="secondary-button" type="submit">Save goal</button>
+              </div>
+            </form>
+            <div class="progress-meta">
+              <span id="goalProgressText">0 of 10 hours</span>
+              <strong id="goalPercent">0%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Weekly goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalProgressBar">
+              <div class="progress-fill" id="goalProgressFill"></div>
+            </div>
+            <p class="small-muted" id="goalRemaining">Set a goal and log sessions to track your progress.</p>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">SUBJECT BREAKDOWN</p>
+                <h2>Study time by subject</h2>
+              </div>
+              <span class="panel-icon" aria-hidden="true">▥</span>
+            </div>
+            <div id="subjectChart" class="subject-chart" aria-live="polite">
+              <p class="empty-state">Your subject chart will appear after you add study sessions.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel alerts-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PERSONALISED REMINDERS</p>
+              <h2>Smart alerts</h2>
+            </div>
+            <span class="panel-icon" aria-hidden="true">♧</span>
+          </div>
+          <div id="smartAlerts" class="alerts-list" aria-live="polite">
+            <p class="empty-state">Add study sessions to receive useful reminders.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ADD SESSION -->
+      <section class="view" id="add-session" role="tabpanel" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RECORD YOUR LEARNING</p>
+            <h1 id="formTitle">Add a study session</h1>
+            <p class="muted">Record the date, subject, time spent and how confident you feel.</p>
+          </div>
+        </div>
+
+        <article class="panel form-panel">
+          <form id="studyForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="studyDate">Study date <span class="required-mark">*</span></label>
+                <input type="date" id="studyDate" name="studyDate" required>
+                <small class="field-help">Choose today or an earlier date.</small>
+              </div>
+              <div class="field">
+                <label for="subject">Subject <span class="required-mark">*</span></label>
+                <input type="text" id="subject" name="subject" list="subjectSuggestions" maxlength="60" placeholder="e.g. Mathematics" required>
+                <datalist id="subjectSuggestions">
+                  <option value="Mathematics"></option>
+                  <option value="Physics"></option>
+                  <option value="Chemistry"></option>
+                  <option value="Biology"></option>
+                  <option value="Science"></option>
+                  <option value="English"></option>
+                  <option value="Computer Science"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="minutes">Minutes studied <span class="required-mark">*</span></label>
+                <input type="number" id="minutes" name="minutes" min="1" max="1440" step="1" inputmode="numeric" placeholder="e.g. 45" required>
+                <small class="field-help">Enter a whole number from 1 to 1440.</small>
+              </div>
+              <div class="field">
+                <label for="confidence">Confidence <span class="required-mark">*</span></label>
+                <select id="confidence" name="confidence" required>
+                  <option value="">Select a rating</option>
+                  <option value="1">1 — Need lots of revision</option>
+                  <option value="2">2 — Not very confident</option>
+                  <option value="3">3 — Getting there</option>
+                  <option value="4">4 — Mostly confident</option>
+                  <option value="5">5 — Very confident</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="primary-button" type="submit" id="submitButton">Save study session</button>
+              <button class="secondary-button" type="button" id="cancelEditButton" hidden>Cancel edit</button>
+            </div>
+            <p class="small-muted">Fields marked * are required. Your entries are saved in this browser.</p>
+          </form>
+        </article>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="view" id="history" role="tabpanel" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR RECORDED WORK</p>
+            <h1>Study history</h1>
+            <p class="muted">Review, search, edit or delete your study sessions.</p>
+          </div>
+          <button class="primary-button" type="button" data-go="add-session">+ Add session</button>
+        </div>
+        <article class="panel history-panel">
+          <div class="history-toolbar">
+            <label class="search-label" for="historySearch">Search by subject or date</label>
+            <input type="search" id="historySearch" placeholder="Try Mathematics or 2026-12-15">
+          </div>
+          <p class="small-muted" id="historyCount">0 study sessions</p>
+          <div id="historyList" class="history-list" aria-live="polite">
+            <p class="empty-state">No study sessions yet. Add your first session to get started.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="settings" role="tabpanel" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR APP SETTINGS</p>
+            <h1>Settings</h1>
+            <p class="muted">Manage your local StudySprint data.</p>
+          </div>
+        </div>
+        <article class="panel settings-panel">
+          <h2>Where is my data saved?</h2>
+          <p>Your study sessions and weekly goal are saved in this browser on this device using LocalStorage. They remain after refresh or reopening the browser, but they do not automatically sync to another phone or computer.</p>
+          <div class="settings-warning">
+            <strong>Using a shared device?</strong>
+            <span>Only use fictional or sample information for your project demonstration. Clearing browser data may remove your saved StudySprint records.</span>
+          </div>
+          <button class="danger-button" type="button" id="clearDataButton">Clear all StudySprint data</button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 StudySprint</span>
+      <span>Built for focused learning</span>
+    </footer>
+  </div>
+</body>
+</html>
