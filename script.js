@@ -17,6 +17,8 @@ const loadedSessions = readJSON(STORAGE_KEYS.sessions, []);
 let sessions = Array.isArray(loadedSessions) ? loadedSessions : [];
 let weeklyGoal = Number(localStorage.getItem(STORAGE_KEYS.weeklyGoal)) || 10;
 let editingSessionId = null;
+let focusTimeLeft = 25 * 60;
+let focusTimerInterval = null;
 
 // Cache the HTML elements that JavaScript needs to use.
 const navLinks = document.querySelectorAll('.tab-link');
@@ -29,6 +31,12 @@ const weeklyGoalInput = document.getElementById('weeklyGoal');
 const formMessage = document.getElementById('formMessage');
 const submitButton = document.getElementById('submitButton');
 const cancelEditButton = document.getElementById('cancelEditButton');
+const focusTimerDisplay = document.getElementById('focusTimerDisplay');
+const focusTimerStatus = document.getElementById('focusTimerStatus');
+const startFocusButton = document.getElementById('startFocusButton');
+const pauseFocusButton = document.getElementById('pauseFocusButton');
+const resetFocusButton = document.getElementById('resetFocusButton');
+const focusDurationInput = document.getElementById('focusDuration');
 
 function getLocalDateString(date = new Date()) {
   const year = date.getFullYear();
@@ -62,7 +70,7 @@ function getSortedSessions(list = sessions) {
     return Number(b.createdAt || 0) - Number(a.createdAt || 0);});}
 
 function showView(viewId) {
-  const validIds = ['dashboard', 'add-session', 'history', 'settings'];
+  const validIds = ['dashboard', 'add-session', 'history', 'settings', 'focus-timer'];
   const destination = validIds.includes(viewId) ? viewId : 'dashboard';
 
   views.forEach((view) => {
@@ -272,6 +280,67 @@ function addAlert(container, message, positive) {
   alert.append(symbol, text);
   container.appendChild(alert);}
 
+function updateFocusTimerDisplay() {
+  const minutes = Math.floor(focusTimeLeft / 60);
+  const seconds = focusTimeLeft % 60;
+  focusTimerDisplay.textContent =
+    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;}
+  
+function startFocusTimer() {
+  if (focusTimerInterval !== null) return;
+  focusTimerStatus.textContent = 'Stay focused. You can do this!';
+  startFocusButton.disabled = true;
+  pauseFocusButton.disabled = false;
+  focusDurationInput.disabled = true;
+
+  focusTimerInterval = setInterval(() => {
+    focusTimeLeft--;
+    updateFocusTimerDisplay();
+    if (focusTimeLeft <= 0) {
+      clearInterval(focusTimerInterval);
+      focusTimerInterval = null;
+      focusTimerStatus.textContent = 'Focus session complete! Great work!';
+      startFocusButton.disabled = false;
+      pauseFocusButton.disabled = true;
+      focusDurationInput.disabled = false;}}, 1000);}
+
+function pauseFocusTimer() {
+  clearInterval(focusTimerInterval);
+  focusTimerInterval = null;
+  focusTimerStatus.textContent = 'Timer paused.';
+  startFocusButton.disabled = false;
+  pauseFocusButton.disabled = true;
+  focusDurationInput.disabled = false;}
+
+function resetFocusTimer() {
+  clearInterval(focusTimerInterval);
+  focusTimerInterval = null;
+  const duration = Number(focusDurationInput.value);
+  if (!Number.isInteger(duration) || duration < 1 || duration > 180) {
+    focusDurationInput.value = '25';}
+  focusTimeLeft = Number(focusDurationInput.value) * 60;
+  updateFocusTimerDisplay();
+  focusTimerStatus.textContent = 'Ready to focus?';
+  startFocusButton.disabled = false;
+  pauseFocusButton.disabled = true;
+  focusDurationInput.disabled = false;}
+
+startFocusButton.addEventListener('click', startFocusTimer);
+pauseFocusButton.addEventListener('click', pauseFocusTimer);
+resetFocusButton.addEventListener('click', resetFocusTimer);
+
+focusDurationInput.addEventListener('change', () => {
+  const duration = Number(focusDurationInput.value);
+  if (!Number.isInteger(duration) || duration < 1 || duration > 180) {
+  focusTimerStatus.textContent = 'Choose a duration between 1 and 180 minutes.';
+  focusDurationInput.value = '25';
+  focusTimeLeft = 25 * 60;
+  updateFocusTimerDisplay();
+  return;}
+  focusTimeLeft = duration * 60;
+  updateFocusTimerDisplay();
+  focusTimerStatus.textContent = 'Ready to focus?';});
+
 function renderApp() {
   renderHistory();
   renderDashboard();}
@@ -387,6 +456,7 @@ document.getElementById('clearDataButton').addEventListener('click', () => {
 // Initial page setup.
 document.getElementById('studyDate').max = getLocalDateString();
 document.getElementById('studyDate').value = getLocalDateString();
+updateFocusTimerDisplay();
 resetStudyForm();
 renderApp();
 const requestedView = window.location.hash.replace('#', '');

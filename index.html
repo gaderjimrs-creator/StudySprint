@@ -23,6 +23,7 @@
 
     <nav class="tabs" aria-label="Main navigation" role="tablist">
       <a class="tab-link active" href="#dashboard" data-view="dashboard" role="tab" aria-selected="true">Dashboard</a>
+      <a class="tab-link" href="#focus-timer" data-view="focus-timer" role="tab" aria-selected="false">Focus Timer</a>
       <a class="tab-link" href="#add-session" data-view="add-session" role="tab" aria-selected="false">Add Session</a>
       <a class="tab-link" href="#history" data-view="history" role="tab" aria-selected="false">History</a>
       <a class="tab-link" href="#settings" data-view="settings" role="tab" aria-selected="false">Settings</a>
@@ -210,6 +211,43 @@
           </div>
           <button class="danger-button" type="button" id="clearDataButton">Clear all StudySprint data</button>
         </article>
+      </section>
+      <!-- FOCUS TIMER -->
+      <section class="view" id="focus-timer" role="tabpanel" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">STAY FOCUSED</p>
+            <h1>Focus Timer</h1>
+            <p class="muted">Focus on one task at a time.</p>
+          </div>
+        </div>
+          <article class="panel focus-panel">
+            <p class="eyebrow">FOCUS SESSION</p>
+
+            <div class="focus-timer-display" id="focusTimerDisplay">
+              25:00
+            </div>
+
+            <p class="muted" id="focusTimerStatus">Ready to focus?</p>
+          </article>
+          <div class="focus-controls">
+            <button class="primary-button" type="button" id="startFocusButton">
+              Start
+            </button>
+
+            <button class="secondary-button" type="button" id="pauseFocusButton" disabled>
+              Pause
+            </button>
+
+            <button class="secondary-button" type="button" id="resetFocusButton">
+              Reset
+            </button>
+          </div>
+          <div class="field focus-duration">
+            <label for="focusDuration">Focus duration (minutes)</label>
+            <input type="number" id="focusDuration" min="1" max="180" step="1" value="25">
+            <small class="field-help">Choose between 1 and 180 minutes.</small>
+          </div>
       </section>
     </main>
 

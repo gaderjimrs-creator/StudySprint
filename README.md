@@ -1,32 +1,34 @@
 # StudySprint — Smart Study Planner
 
-StudySprint is a browser-based study planner created for the IAIB 2026 Education problem statement. It helps students record study sessions, review study history, monitor a weekly study-hours goal, and receive study reminders.
+StudySprint is a browser-based study planner created for the IAIB 2026 Education problem statement. It helps students record study sessions, review history, track weekly goals, and receive study reminders.
 
 ## Features
 
 ### Six required features
 
-1. **Add a study session (F1)** — Record the study date, subject, minutes studied, and confidence rating (1–5). The form checks required fields, valid dates, and a positive whole-number duration.
+1. **Add a study session (F1)** — Record the date, subject, minutes studied, and confidence rating (1–5), with input validation.
+2. **Saved study history (F2)** — Save sessions in browser LocalStorage and display newest first.
+3. **Edit and delete (F3)** — Update or remove existing study sessions.
+4. **Search (F4)** — Search history by subject, date, minutes, or confidence.
+5. **Goal and dashboard (F5)** — Set weekly goals and view study statistics, subject-wise progress, and goal completion.
+6. **Smart alerts (F6)** — Receive reminders for inactive subjects and weekly goal progress.
 
-2. **Saved study history (F2)** — Study sessions are stored in the browser using LocalStorage and shown newest first. Records remain after refreshing or reopening the same browser on the same device.
+### Extera useful feature
 
-3. **Edit and delete (F3)** — Update or remove an existing study session. The history and dashboard are refreshed after changes.
-
-4. **Search (F4)** — Search study history by subject, date, minutes, or confidence value.
-
-5. **Goal and dashboard (F5)** — Set a weekly study-hours goal and view recent study time, session count, subject-wise study time, lowest recorded confidence, and goal progress.
-
-6. **Smart alerts (F6)** — View reminders for subjects that have not been studied recently and messages showing progress towards the weekly study-hours goal.
+- **Focus Timer** — A customizable countdown timer with start, pause, resume, and reset controls.
 
 ## Tools used
 
-List the tools used while developing and testing this project:
-
-- Visual Studio Code — code editor.
-- Live Server extension for Visual Studio Code — local development and preview.
-- Git and GitHub — source control and repository hosting (include once the repository is set up).
+- Visual Studio Code — Code editor.
+- Live Server — Local development and preview.
+- Git and GitHub — Version control and repository hosting.
 - GitHub Copilot — AI-assisted coding suggestions.
-- ChatGPT by OpenAI — programming explanations, code review, some fea6tures explainetion, and knowing some things to add in README.md .
-- Microsoft Edge — browser testing and responsive-device emulation.
+- ChatGPT by OpenAI — Programming explanations, code review, and feature guidance.
+- Microsoft Edge — Browser and responsive testing.
 
-No app builder or external code library is used in this version.
+No app builder or external code library is used.
+
+## Project links
+
+- GitHub Repository: https://github.com/gaderjimrs-creator/StudySprint
+- Live Website: https://gaderjimrs-creator.github.io/StudySprint/
